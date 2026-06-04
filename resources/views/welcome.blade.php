@@ -28,7 +28,7 @@ License: https://freebootstrap.net/license
 
     <!-- ======= Theme Style =======-->
     <style>
-  
+
 
         :root,
         [data-bs-theme=light] {
@@ -1642,6 +1642,17 @@ License: https://freebootstrap.net/license
     <script src="{{ asset('assets/js/custom.js') }}"></script>
     <script src="{{ asset('assets/js/send_email.js') }}"></script>
     <!-- End JavaScripts-->
+
+    <script async
+      src="https://agent.xeko.ai/xeko.js"
+      data-assistant-id="6a20a8064766631dbc043fd6">
+    </script>
+
+    <script async
+      id="xeko-embed-website-script"
+      data-chatbot-id="6a20a8064766631dbc043fd6"
+      src="https://agent.xeko.ai/xeko-website.js">
+    </script>
 </body>
 
 </html>
