@@ -1,0 +1,3 @@
+# Les APK sont déposés à la main sur l'hébergeur (voir la route /application) :
+# ils ne vont jamais dans Git.
+*.apk
