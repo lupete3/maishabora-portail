@@ -1584,7 +1584,7 @@ License: https://freebootstrap.net/license
                                         </li>
                                         <li><a href="#">Études de cas</a></li>
                                         <li><a href="#">Termes &amp; Conditions</a></li>
-                                        <li><a href="#">Politique de confidentialité</a></li>
+                                        <li><a href="{{ route('confidentialite') }}">Politique de confidentialité</a></li>
                                     </ul>
                                 </div>
                                 <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
