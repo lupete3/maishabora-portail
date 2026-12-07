@@ -1644,6 +1644,9 @@ License: https://freebootstrap.net/license
     <script src="{{ asset('assets/js/send_email.js') }}"></script>
     <!-- End JavaScripts-->
 
+    @if (config('services.tawk.property_id'))
+    @include('partials.tawk')
+    @else
     <script async
       src="https://agent.xeko.ai/xeko.js"
       data-assistant-id="6a20a8064766631dbc043fd6">
@@ -1654,6 +1657,7 @@ License: https://freebootstrap.net/license
       data-chatbot-id="6a20a8064766631dbc043fd6"
       src="https://agent.xeko.ai/xeko-website.js">
     </script>
+    @endif
 </body>
 
 </html>

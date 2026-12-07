@@ -31,6 +31,18 @@ Route::get('application', function () {
     ]);
 })->name('application');
 
+// Base de connaissances de l'assistant IA du chat tawk.to (AI Assist) : à
+// déclarer comme source « site web / URL » dans le tableau de bord tawk.to.
+// Contenu tiré de l'administration, donc toujours à jour.
+Route::get('base-de-connaissances', function () {
+    return view('base-connaissances', [
+        'html' => \Illuminate\Support\Str::markdown(\App\Support\BaseConnaissances::markdown(), [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+        ]),
+    ]);
+})->name('base-connaissances');
+
 Route::view('dashboard', 'dashboard')
   ->middleware(['auth', 'verified'])
   ->name('dashboard');
