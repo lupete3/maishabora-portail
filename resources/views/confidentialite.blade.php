@@ -130,7 +130,7 @@
                 déconnectant, la session enregistrée sur le téléphone est effacée.
             </p>
 
-            <h2>6. Vos droits et la suppression de vos données</h2>
+            <h2 id="suppression">6. Vos droits et la suppression de vos données</h2>
             <p>
                 Vous pouvez demander l'accès à vos données, leur correction, ou la suppression de votre compte de
                 l'application. Adressez votre demande à votre agence Maisha Bora ou écrivez-nous à
