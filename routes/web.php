@@ -7,6 +7,12 @@ Route::get('/', function () {
   return view('welcome');
 })->name('home');
 
+// Politique de confidentialité de l'application mobile (exigée par Google Play).
+// Adresse FIXE, déclarée dans la Play Console : ne pas la changer. Si le site
+// passe un jour sur WordPress, créer une page avec le slug
+// « politique-de-confidentialite » pour garder la même adresse.
+Route::view('politique-de-confidentialite', 'confidentialite')->name('confidentialite');
+
 Route::view('dashboard', 'dashboard')
   ->middleware(['auth', 'verified'])
   ->name('dashboard');
