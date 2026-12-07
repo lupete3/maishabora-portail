@@ -13,6 +13,24 @@ Route::get('/', function () {
 // « politique-de-confidentialite » pour garder la même adresse.
 Route::view('politique-de-confidentialite', 'confidentialite')->name('confidentialite');
 
+// Téléchargement direct de l'application Android (APK), en attendant le Play Store.
+// Adresse FIXE : /application. Le fichier lui-même n'est pas dans Git : il est
+// déposé à la main sur l'hébergeur, dans public/telechargements/maishabora.apk
+// (même dossier que index.php). Il vient du workflow GitHub « Play Store (AAB
+// signé) » de l'application mobile. À chaque nouvel APK, mettre à jour $version.
+Route::get('application', function () {
+    $version = '1.0.0';
+    $fichier = public_path('telechargements/maishabora.apk');
+    $disponible = is_file($fichier);
+
+    return view('application', [
+        'version' => $version,
+        'disponible' => $disponible,
+        'tailleMo' => $disponible ? round(filesize($fichier) / 1048576, 1) : null,
+        'miseAJour' => $disponible ? date('d/m/Y', filemtime($fichier)) : null,
+    ]);
+})->name('application');
+
 Route::view('dashboard', 'dashboard')
   ->middleware(['auth', 'verified'])
   ->name('dashboard');
