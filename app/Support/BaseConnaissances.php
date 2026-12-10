@@ -73,7 +73,7 @@ class BaseConnaissances
 
         $contact = ContactDetail::first();
         $md[] = self::section('Contact et liens utiles', array_filter([
-            $contact?->address ? '- Adresse : ' . trim($contact->address) : null,
+            $contact?->address ? '- Adresse : ' . self::texte($contact->address) : null,
             $contact?->phone ? '- Téléphone : ' . trim($contact->phone) : null,
             $contact?->email ? '- Email : ' . trim($contact->email) : null,
             '- Site web : ' . route('home'),
@@ -96,8 +96,8 @@ class BaseConnaissances
 
     private static function ligne(?string $titre, ?string $texte): ?string
     {
-        $titre = trim(strip_tags((string) $titre));
-        $texte = trim(strip_tags((string) $texte));
+        $titre = self::texte($titre);
+        $texte = self::texte($texte);
 
         if ($titre === '' && $texte === '') {
             return null;
@@ -113,9 +113,19 @@ class BaseConnaissances
 
         return collect(is_array($liste) ? $liste : [])
             ->map(fn ($v) => is_array($v) ? implode(' ', array_map('strval', $v)) : (string) $v)
-            ->map(fn ($v) => trim(strip_tags($v)))
+            ->map(fn ($v) => self::texte($v))
             ->filter()
             ->values()
             ->all();
+    }
+
+    /** Texte brut : l'admin stocke parfois du HTML échappé (ex. "&lt;br&gt;" dans l'adresse). */
+    private static function texte(?string $valeur): string
+    {
+        $valeur = html_entity_decode((string) $valeur, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $valeur = preg_replace('/<br\s*\/?>/i', ', ', $valeur);
+        $valeur = strip_tags($valeur);
+
+        return trim(preg_replace(['/\s+/u', '/\s*,(\s*,)+/u', '/\s+,/u'], [' ', ',', ','], $valeur), " \t\n\r\0\x0B,");
     }
 }

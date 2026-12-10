@@ -1598,8 +1598,8 @@ License: https://freebootstrap.net/license
                                 </div>
                                 <div class="col-md-6 col-lg-4 mb-4 mb-lg-0 quick-contact">
                                     <h3 class="mb-3">Contact</h3>
-                                    <p class="d-flex mb-3"><i class="bi bi-geo-alt-fill me-3"></i><span>Avenue Patrice
-                                            Lumumba, <br> Bukavu, R.D. Congo</span></p><a class="d-flex mb-3"
+                                    <p class="d-flex mb-3"><i class="bi bi-geo-alt-fill me-3"></i><span>Avenue Vamaro,
+                                            Ibanda, <br> Bukavu, R.D. Congo</span></p><a class="d-flex mb-3"
                                         href="mailto:contact@maishaboraasbl.com"><i
                                             class="bi bi-envelope-fill me-3"></i><span>contact@maishaboraasbl.com</span></a><a
                                         class="d-flex mb-3" href="tel://+243975391220"><i

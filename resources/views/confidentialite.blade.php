@@ -147,7 +147,7 @@
 
             <h2>9. Contact</h2>
             <p class="mb-0">
-                Maisha Bora Asbl &middot; Avenue Patrice Lumumba, Bukavu, R.D. Congo<br>
+                Maisha Bora Asbl &middot; Avenue Vamaro, Ibanda, Bukavu, R.D. Congo<br>
                 <a href="mailto:contact@maishaboraasbl.com">contact@maishaboraasbl.com</a> &middot;
                 <a href="tel:+243975391220">+243 975 391 220</a>
             </p>
