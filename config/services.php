@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Chat tawk.to (+ AI Assist). Les deux identifiants se lisent dans le lien
+    // du widget : https://embed.tawk.to/{property_id}/{widget_id}
+    // Tant qu'ils sont vides, la page d'accueil garde l'ancien chatbot Xeko.
+    'tawk' => [
+        'property_id' => env('TAWK_PROPERTY_ID'),
+        'widget_id' => env('TAWK_WIDGET_ID', 'default'),
+    ],
+
 ];
