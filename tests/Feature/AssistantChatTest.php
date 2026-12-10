@@ -47,3 +47,17 @@ test('la commande exporte la base de connaissances', function () {
     expect(file_get_contents(base_path($chemin)))->toContain('# Maisha Bora Asbl');
     unlink(base_path($chemin));
 });
+
+test('la base de connaissances nettoie le HTML échappé de l\'adresse', function () {
+    \App\Models\ContactDetail::create([
+        'phone' => '+243 975 391 220',
+        'email' => 'contact@maishaboraasbl.com',
+        'address' => 'Avenue Vamaro, Ibanda &lt;br&gt; Bukavu, R.D. Congo',
+    ]);
+
+    $this->get('/base-de-connaissances')
+        ->assertOk()
+        ->assertSee('Avenue Vamaro, Ibanda, Bukavu, R.D. Congo', false)
+        ->assertDontSee('&lt;br&gt;', false)
+        ->assertDontSee('&amp;lt;', false);
+});

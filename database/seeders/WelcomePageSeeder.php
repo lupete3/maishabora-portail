@@ -194,7 +194,7 @@ class WelcomePageSeeder extends Seeder
         ContactDetail::create([
             'phone' => '+243 975 391 220',
             'email' => 'contact@maishaboraasbl.com',
-            'address' => "Avenue Patrice Lumumba, <br> Bukavu, R.D. Congo"
+            'address' => "Avenue Vamaro, Ibanda <br> Bukavu, R.D. Congo"
         ]);
     
             
